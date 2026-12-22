@@ -4,992 +4,23 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Chemical Bingo</title>
-  <style>
-    :root {
-      color-scheme: light;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      color: #203b36;
-      background: #f5f7f3;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      min-height: 100vh;
-      padding: 40px 20px 24px;
-      background: radial-gradient(ellipse at top left, #e3eee4, transparent 60%);
-    }
-
-    main {
-      width: min(100%, 760px);
-      margin: auto;
-    }
-
-    .header, .board-heading, .progress-label, .controls {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .brand-mark {
-      display: grid;
-      place-items: center;
-      width: 52px;
-      height: 56px;
-      border: 2px solid #296b59;
-      border-radius: 12px;
-      color: #296b59;
-      font-size: 25px;
-      font-weight: 750;
-      transform: rotate(-6deg);
-    }
-
-    h1, h2, p {
-      margin: 0;
-    }
-
-    h1 {
-      font-size: clamp(24px, 5vw, 32px);
-      letter-spacing: -1px;
-    }
-
-    .subtitle, .hint {
-      color: #586b65;
-      font-size: 14px;
-      line-height: 1.6;
-    }
-
-    .badge, .eyebrow {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 1.3px;
-      text-transform: uppercase;
-    }
-
-    .badge {
-      border: 1px solid #d4e1d9;
-      border-radius: 20px;
-      padding: 8px 12px;
-      white-space: nowrap;
-    }
-
-    .home-link {
-      color: #365b4c;
-      font-size: 14px;
-      font-weight: 650;
-      text-underline-offset: 4px;
-    }
-
-    .language-picker { margin-top: 16px; text-align: right; }
-    #languageSelect { padding: 8px; border: 1px solid #cbd9cf; border-radius: 8px; background: white; color: #203b36; font: inherit; }
-    #languageSelect:focus-visible { outline: 3px solid #246bba; outline-offset: 3px; }
-
-    .home-link:focus-visible, input:focus-visible {
-      outline: 3px solid #246bba;
-      outline-offset: 3px;
-    }
-
-    .room-card {
-      margin: 24px 0;
-      padding: 20px;
-      border: 1px solid #dce5dd;
-      border-radius: 16px;
-      background: white;
-    }
-
-    .room-heading, .invitation, .room-actions {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .room-card h2 {
-      margin-top: 6px;
-    }
-
-    #roomCode {
-      color: #296b59;
-      letter-spacing: 2px;
-    }
-
-    .room-card button {
-      min-height: 42px;
-      padding: 10px 14px;
-      border: 1px solid #cbd9cf;
-      border-radius: 9px;
-      background: #f6f8f5;
-      color: #365b4c;
-      font-weight: 650;
-      font-size: 13px;
-    }
-
-    .room-card button:disabled {
-      opacity: 0.5;
-    }
-
-    .invitation {
-      margin-top: 18px;
-    }
-
-    .invitation input {
-      width: 100%;
-      min-width: 0;
-      min-height: 42px;
-      padding: 10px;
-      border: 1px solid #dce5dd;
-      border-radius: 9px;
-      background: #f9fbf7;
-      color: #586b65;
-      font: inherit;
-      font-size: 12px;
-    }
-
-    #copyInvite {
-      white-space: nowrap;
-    }
-
-    #playerList {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px;
-      list-style: none;
-      padding: 0;
-      margin: 18px 0;
-    }
-
-    #playerList li {
-      padding: 10px 12px;
-      border-radius: 9px;
-      background: #f6f8f5;
-      overflow-wrap: anywhere;
-    }
-
-    #playerList strong, #playerList span {
-      display: block;
-    }
-
-    #playerList strong {
-      font-size: 13px;
-    }
-
-    #playerList span {
-      margin-top: 4px;
-      color: #586b65;
-      font-size: 11px;
-      line-height: 1.5;
-    }
-
-    #roomMessage {
-      margin-top: 12px;
-      color: #586b65;
-      font-size: 13px;
-      line-height: 1.5;
-    }
-
-    #roomMessage.error {
-      color: #a52b24;
-    }
-
-    #instructions {
-      margin: 24px 0;
-      color: #586b65;
-      font-size: 15px;
-      line-height: 1.6;
-    }
-
-    .clue-card {
-      overflow: hidden;
-      padding: 26px;
-      border: 1px solid #d2e3d7;
-      border-radius: 20px;
-      background: #eaf3e9;
-      text-align: center;
-    }
-
-    .clue-layout {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) 180px;
-      align-items: start;
-      gap: 14px;
-    }
-
-    .player-stats {
-      padding: 18px;
-      border: 1px solid #d2e3d7;
-      border-radius: 16px;
-      background: white;
-      text-align: right;
-    }
-
-    .player-stats .progress-label {
-      display: grid;
-      gap: 8px;
-      margin: 0;
-    }
-
-    #matchProgress {
-      color: #296b59;
-      font-size: 24px;
-      font-weight: 750;
-      overflow-wrap: anywhere;
-    }
-
-    .clue-card.lost-clue {
-      background: #fce9e5;
-      border-color: #d57a6b;
-    }
-
-    .clue-card.lost-clue .eyebrow, .clue-card.lost-clue #activeBlock {
-      color: #a52b24;
-    }
-
-    .clue-card.lost-clue #currentElement {
-      color: #a52b24;
-      opacity: 0;
-      animation: claimed-clue-fall 750ms ease-in both;
-    }
-
-    .eyebrow {
-      color: #38604e;
-    }
-
-    #clueLabel, #activeBlock {
-      overflow-wrap: anywhere;
-    }
-
-    #currentElement {
-      min-height: 1.25em;
-      margin: 8px 0 10px;
-      font-size: clamp(28px, 7vw, 40px);
-      font-weight: 750;
-      letter-spacing: -1px;
-      overflow-wrap: anywhere;
-    }
-
-    #activeBlock {
-      font-size: 13px;
-      color: #38604e;
-    }
-
-    #status {
-      display: grid;
-      place-items: center;
-      min-height: 64px;
-      padding: 12px 8px;
-      font-size: 14px;
-      line-height: 1.5;
-      color: #586b65;
-      text-align: center;
-    }
-
-    #status[data-tone="error"], #status[data-tone="wrong"] {
-      color: #a52b24;
-    }
-
-    #status[data-tone="success"] {
-      color: #246447;
-    }
-
-    #status[data-tone="race"] {
-      color: #76531d;
-    }
-
-    .answer-reveal {
-      margin: 0 0 18px;
-      padding: 12px 16px;
-      border-radius: 12px;
-      background: #e9f0f8;
-      color: #34516e;
-      font-size: 13px;
-      line-height: 1.5;
-      text-align: center;
-    }
-
-    .results-card {
-      margin: 24px 0;
-      padding: 28px;
-      border: 1px solid #d7d1eb;
-      border-radius: 20px;
-      background: linear-gradient(135deg, #f3efff, #fff8e6);
-      text-align: center;
-      overflow-wrap: anywhere;
-    }
-
-    .results-card .eyebrow {
-      color: #66528e;
-    }
-
-    .results-card h2 {
-      margin: 10px 0;
-      font-size: clamp(24px, 6vw, 34px);
-    }
-
-    .podium {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr));
-      align-items: end;
-      gap: 12px;
-      margin: 24px 0;
-    }
-
-    .podium-place {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      min-width: 0;
-      padding: 20px 12px;
-      border: 1px solid #d8d6e4;
-      border-radius: 14px;
-      background: #fff;
-      animation: podium-rise 500ms ease both;
-    }
-
-    .podium-place.place-1 {
-      padding-top: 32px;
-      border-color: #d3b45b;
-      background: #fff6d6;
-    }
-
-    .podium-rank {
-      color: #66528e;
-      font-size: 28px;
-      font-weight: 800;
-    }
-
-    .place-1 .podium-rank {
-      color: #80621b;
-    }
-
-    .podium-place > span:last-child {
-      color: #586b65;
-      font-size: 13px;
-    }
-
-    .final-ranking {
-      padding: 0;
-      margin: 24px 0;
-      list-style: none;
-      text-align: left;
-    }
-
-    .final-ranking li {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      margin-top: 8px;
-      padding: 14px;
-      border: 1px solid #e0e4e0;
-      border-radius: 12px;
-      background: #fff;
-    }
-
-    .final-ranking li.is-you {
-      border-color: #296b59;
-    }
-
-    .rank-badge {
-      display: grid;
-      place-items: center;
-      flex: 0 0 32px;
-      height: 32px;
-      border-radius: 50%;
-      background: #f0edf8;
-      color: #66528e;
-      font-weight: 750;
-    }
-
-    .final-ranking li div {
-      min-width: 0;
-    }
-
-    .final-ranking strong, .final-ranking div span {
-      display: block;
-    }
-
-    .final-ranking div span {
-      margin-top: 5px;
-      color: #586b65;
-      font-size: 12px;
-      line-height: 1.6;
-    }
-
-    #playAgain {
-      min-height: 46px;
-      padding: 12px 24px;
-      border: 0;
-      border-radius: 10px;
-      background: #296b59;
-      color: #fff;
-      font-weight: 700;
-    }
-
-    #playAgain:disabled {
-      opacity: 0.5;
-    }
-
-    #replayHint {
-      margin-top: 14px;
-    }
-
-    #mistakeProgress {
-      margin-top: 12px;
-      color: #a52b24;
-      font-size: 16px;
-      font-weight: 650;
-      text-align: right;
-    }
-
-    .timer-card {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-      margin: 20px 0;
-      padding: 18px;
-      border: 1px solid #d2e3d7;
-      border-radius: 14px;
-      background: #fff;
-    }
-
-    .timer-card[hidden] {
-      display: none;
-    }
-
-    #gameTime {
-      display: block;
-      margin-top: 4px;
-      font-size: 30px;
-      font-weight: 800;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .timer-card.time-low {
-      border-color: #d57a6b;
-    }
-
-    .timer-card.time-low #gameTime {
-      color: #a52b24;
-    }
-
-    .clue-clock {
-      width: min(45%, 220px);
-      text-align: right;
-    }
-
-    #clueTime {
-      display: block;
-      margin-bottom: 8px;
-      font-size: 13px;
-    }
-
-    .block-value {
-      display: block;
-      margin-top: 4px;
-      font-size: 11px;
-      font-weight: 750;
-    }
-
-    .column-heading {
-      width: auto;
-      font-size: 11px;
-      font-weight: 650;
-      overflow-wrap: anywhere;
-    }
-
-    thead td {
-      width: 52px;
-    }
-
-    .column-heading.completed-column {
-      color: #296b59;
-    }
-
-    .scoring-hint {
-      margin: 10px 0;
-      font-size: 12px;
-    }
-
-    .results-actions {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 12px;
-      margin-top: 20px;
-    }
-
-    #resultsHome {
-      min-height: 46px;
-      padding: 12px 24px;
-      border: 1px solid #cbd9cf;
-      border-radius: 10px;
-      background: white;
-      color: #365b4c;
-      font-weight: 700;
-    }
-
-    #resultsReason {
-      margin: 12px 0;
-      font-weight: 650;
-      line-height: 1.5;
-    }
-
-    @keyframes podium-rise {
-      from {
-        opacity: 0;
-        transform: translateY(16px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    .board-card {
-      position: relative;
-      padding: 24px;
-      border: 1px solid #dce5dd;
-      border-radius: 20px;
-      background: #fff;
-      box-shadow: 0 12px 36px #203b3608;
-    }
-
-    h2 {
-      font-size: 18px;
-      letter-spacing: -0.3px;
-    }
-
-    #blockProgress {
-      color: #586b65;
-      font-size: 13px;
-    }
-
-    table {
-      width: 100%;
-      table-layout: fixed;
-      border-spacing: 8px;
-      margin: 12px 0;
-    }
-
-    td, th {
-      padding: 0;
-      text-align: center;
-    }
-
-    th {
-      width: 52px;
-      color: #7b8781;
-    }
-
-    .block-symbol {
-      display: block;
-      font-size: 24px;
-      font-weight: 650;
-    }
-
-    .block-count {
-      display: block;
-      margin-top: 4px;
-      font-size: 11px;
-      font-weight: 500;
-    }
-
-    tr.active th {
-      color: #296b59;
-    }
-
-    tr.completed th {
-      color: var(--completed-text);
-    }
-
-    tr[data-block="s"] { --completed-color: #dcecff; --completed-border: #5694d3; --completed-text: #214e7c; }
-    tr[data-block="p"] { --completed-color: #ffdbd6; --completed-border: #cb685c; --completed-text: #842e25; }
-    tr[data-block="d"] { --completed-color: #fff0b3; --completed-border: #b99a33; --completed-text: #655018; }
-    tr[data-block="f"] { --completed-color: #eadbff; --completed-border: #9a72c9; --completed-text: #5c377e; }
-
-    tr.completed .element.clicked {
-      background: var(--completed-color);
-      border: 2px solid var(--completed-border);
-      color: var(--completed-text);
-    }
-
-    tr.celebrating .element, .element.celebrating {
-      animation: bingo-wave 700ms ease-in-out var(--celebration-delay) both;
-    }
-
-    .celebration {
-      position: absolute;
-      z-index: 2;
-      top: 50%;
-      left: 50%;
-      padding: 18px 30px;
-      border: 1px solid #cbd9b0;
-      border-radius: 18px;
-      background: #fffef2;
-      color: #296b59;
-      text-align: center;
-      width: min(90%, 480px);
-      pointer-events: none;
-      transform: translate(-50%, -50%);
-      box-shadow: 0 8px 36px #203b3630;
-      animation: bingo-banner 1500ms ease both;
-    }
-
-    .celebration strong {
-      display: block;
-      font-size: 36px;
-      letter-spacing: -1px;
-    }
-
-    .celebration span {
-      display: block;
-      margin-top: 4px;
-      font-size: 14px;
-    }
-
-    @keyframes bingo-wave {
-      0%, 100% {
-        transform: translateY(0) scale(1);
-      }
-      45% {
-        transform: translateY(-8px) scale(1.04);
-        box-shadow: 0 8px 18px #296b5930;
-      }
-    }
-
-    @keyframes bingo-banner {
-      0%, 100% {
-        opacity: 0;
-        transform: translate(-50%, -45%) scale(0.85);
-      }
-      20%, 80% {
-        opacity: 1;
-        transform: translate(-50%, -50%) scale(1);
-      }
-    }
-
-    button {
-      font: inherit;
-      cursor: pointer;
-      touch-action: manipulation;
-      transition: background-color 150ms, border-color 150ms, transform 150ms;
-    }
-
-    button:focus-visible {
-      outline: 3px solid #246bba;
-      outline-offset: 3px;
-    }
-
-    button:disabled {
-      cursor: default;
-    }
-
-    .element {
-      position: relative;
-      display: block;
-      width: 100%;
-      height: clamp(56px, 12vw, 82px);
-      border: 1px solid #e0e7e1;
-      border-radius: 12px;
-      background: #f6f8f5;
-      color: #364c45;
-      font-size: clamp(18px, 4vw, 26px);
-      font-weight: 650;
-      overflow: hidden;
-    }
-
-    tr.active .element:not(.clicked):not(.wrong):not(.taken) {
-      background: #f0f6ee;
-      border-color: #b8d1bf;
-    }
-
-    .element:hover:not(:disabled):not(.clicked):not(.wrong):not(.taken) {
-      background: #e2edde;
-      border-color: #6d9b7c;
-      transform: translateY(-2px);
-    }
-
-    .element.clicked {
-      background: #296b59;
-      border-color: #296b59;
-      color: white;
-    }
-
-    .element.clicked::after {
-      content: "\2713";
-      position: absolute;
-      top: 5px;
-      right: 7px;
-      font-size: 12px;
-    }
-
-    .element.wrong {
-      background: #fce9e5;
-      border-color: #d57a6b;
-      color: #a52b24;
-    }
-
-    .element-symbol {
-      display: inline-block;
-    }
-
-    .element.taken {
-      background: #fce9e5;
-      border-color: #d57a6b;
-      color: #a52b24;
-    }
-
-    .element.taken .element-symbol {
-      opacity: 0;
-      animation: claimed-symbol-fall 700ms ease-in both;
-    }
-
-    .claim-owner {
-      position: absolute;
-      inset: 6px 3px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: 3px;
-      font-size: 10px;
-      font-weight: 500;
-      line-height: 1.3;
-    }
-
-    .claim-owner[hidden] {
-      display: none;
-    }
-
-    .claim-owner strong {
-      display: -webkit-box;
-      -webkit-box-orient: vertical;
-      -webkit-line-clamp: 2;
-      overflow: hidden;
-      overflow-wrap: anywhere;
-      font-size: clamp(10px, 2.6vw, 13px);
-      font-weight: 700;
-    }
-
-    .element.taken .claim-owner {
-      animation: claim-owner-appear 700ms ease both;
-    }
-
-    @keyframes claimed-symbol-fall {
-      from {
-        opacity: 1;
-        transform: translateY(0) rotate(0);
-      }
-      to {
-        opacity: 0;
-        transform: translateY(75px) rotate(20deg);
-      }
-    }
-
-    @keyframes claimed-clue-fall {
-      from {
-        opacity: 1;
-        transform: translateY(0) rotate(0);
-      }
-      to {
-        opacity: 0;
-        transform: translateY(100px) rotate(8deg);
-      }
-    }
-
-    @keyframes claim-owner-appear {
-      0%, 35% {
-        opacity: 0;
-        transform: translateY(6px);
-      }
-      100% {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    .progress-label {
-      margin-bottom: 10px;
-      font-size: 13px;
-      color: #586b65;
-    }
-
-    progress {
-      display: block;
-      width: 100%;
-      height: 7px;
-      overflow: hidden;
-      border: 0;
-      border-radius: 8px;
-      background: #edf1eb;
-      accent-color: #296b59;
-    }
-
-    progress::-webkit-progress-bar {
-      background: #edf1eb;
-    }
-
-    progress::-webkit-progress-value {
-      background: #296b59;
-      border-radius: 8px;
-    }
-
-    progress::-moz-progress-bar {
-      background: #296b59;
-      border-radius: 8px;
-    }
-
-    .controls {
-      margin-top: 24px;
-    }
-
-    .controls button {
-      min-height: 46px;
-      padding: 12px 20px;
-      border: 1px solid #cbd9cf;
-      border-radius: 10px;
-      background: white;
-      color: #365b4c;
-      font-size: 14px;
-      font-weight: 650;
-    }
-
-    .results-card {
-      padding: 22px 16px;
-    }
-
-    .controls #nextElement {
-      border-color: #296b59;
-      background: #296b59;
-      color: white;
-    }
-
-    .controls button:hover:not(:disabled) {
-      background: #edf3ec;
-    }
-
-    .controls #nextElement:hover:not(:disabled) {
-      background: #205544;
-    }
-
-    .controls button:disabled {
-      opacity: 0.5;
-    }
-
-    .keyboard-hint {
-      margin-top: 18px;
-      text-align: center;
-    }
-
-    kbd {
-      padding: 2px 5px;
-      border: 1px solid #dce5dd;
-      border-radius: 4px;
-      background: white;
-      font: inherit;
-      font-size: 12px;
-    }
-
-    .footer {
-      margin: 30px auto 0;
-      max-width: 600px;
-      color: #64756d;
-      text-align: center;
-      font-size: 11px;
-      line-height: 1.7;
-    }
-
-    @media (max-width: 520px) {
-      body {
-        padding: 24px 12px;
-      }
-
-      .header .badge {
-        display: none;
-      }
-
-      .clue-layout {
-        grid-template-columns: minmax(0, 1fr);
-      }
-
-      .player-stats {
-        order: -1;
-        justify-self: end;
-        display: flex;
-        align-items: center;
-        gap: 20px;
-        max-width: 100%;
-        padding: 12px 16px;
-      }
-
-      .player-stats .progress-label {
-        margin: 0;
-      }
-
-      #mistakeProgress {
-        margin: 0;
-      }
-
-      .board-card {
-        padding: 16px 10px;
-      }
-
-      .board-heading, .progress-label {
-        margin-left: 6px;
-        margin-right: 6px;
-      }
-
-      table {
-        border-spacing: 5px 8px;
-      }
-
-      th {
-        width: 28px;
-      }
-
-      thead td {
-        width: 28px;
-      }
-
-      .element {
-        border-radius: 8px;
-      }
-
-      .controls button {
-        flex: 1;
-        padding: 12px 8px;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .celebration, tr.celebrating .element, .element.celebrating, .element.taken .element-symbol,
-      .element.taken .claim-owner, .clue-card.lost-clue #currentElement, .podium-place {
-        animation: none;
-      }
-
-      button {
-        transition: none;
-      }
-
-      .element:hover:not(:disabled):not(.clicked):not(.wrong):not(.taken) {
-        transform: none;
-      }
-    }
-  </style>
-  <link rel="stylesheet" href="theme.css">
+  <meta name="description" content="Play Chemical Bingo: match element names to their symbols, complete rows and race friends in live rooms.">
+  <link rel="canonical" href="https://chemical-bingo.paolo-aliprandi.workers.dev/chemical">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="pixel.css">
   <script src="theme.js"></script>
 </head>
-<body>
-  <main>
+<body class="game-page">
+  <div class="lab" aria-hidden="true">
+    <i style="--x:6%;--s:8px;--t:16s;--delay:-3s;--c:var(--s)"></i>
+    <i style="--x:18%;--s:12px;--t:21s;--delay:-11s;--c:var(--accent-2)"></i>
+    <i style="--x:33%;--s:6px;--t:13s;--delay:-7s;--c:var(--good)"></i>
+    <i style="--x:52%;--s:10px;--t:19s;--delay:-15s;--c:var(--d)"></i>
+    <i style="--x:68%;--s:8px;--t:15s;--delay:-2s;--c:var(--f)"></i>
+    <i style="--x:81%;--s:14px;--t:24s;--delay:-9s;--c:var(--accent)"></i>
+    <i style="--x:93%;--s:6px;--t:12s;--delay:-5s;--c:var(--p)"></i>
+  </div>
+  <main class="app">
     <header class="header">
       <div class="brand">
         <span class="brand-mark" aria-hidden="true">Cb</span>
@@ -998,46 +29,129 @@
           <p class="subtitle">A little chemistry. A lot of discovery.</p>
         </div>
       </div>
-      <a class="home-link" href="./">Home</a>
+      <div class="bench" aria-hidden="true">
+        <svg class="ware beaker" viewBox="0 0 24 30" aria-hidden="true" focusable="false">
+          <rect class="st" x="8" y="2" width="2" height="2"/><rect class="st" x="13" y="0" width="2" height="2"/><rect class="st" x="11" y="3" width="2" height="2"/>
+          <rect class="g" x="5" y="9" width="14" height="18"/>
+          <rect class="l" x="5" y="16" width="14" height="11"/><rect class="l wave" x="5" y="15" width="5" height="1"/><rect class="l wave" x="12" y="15" width="4" height="1"/>
+          <rect class="b" x="8" y="24" width="2" height="2"/><rect class="b" x="13" y="25" width="2" height="2"/>
+          <rect class="m" x="14" y="12" width="3" height="1"/><rect class="m" x="14" y="16" width="3" height="1"/><rect class="m" x="14" y="20" width="3" height="1"/>
+          <rect class="o" x="2" y="7" width="20" height="2"/><rect class="o" x="1" y="6" width="3" height="2"/>
+          <rect class="o" x="3" y="9" width="2" height="19"/><rect class="o" x="19" y="9" width="2" height="19"/><rect class="o" x="3" y="27" width="18" height="2"/>
+          <rect class="sh" x="6" y="11" width="1" height="5"/>
+        </svg>
+        <svg class="ware rack" viewBox="0 0 32 30" aria-hidden="true" focusable="false">
+          <rect class="o" x="3" y="2" width="6" height="20"/><rect class="o" x="13" y="2" width="6" height="20"/><rect class="o" x="23" y="2" width="6" height="20"/>
+          <rect class="o" x="4" y="22" width="4" height="1"/><rect class="o" x="14" y="22" width="4" height="1"/><rect class="o" x="24" y="22" width="4" height="1"/>
+          <rect class="g" x="4" y="3" width="4" height="18"/><rect class="g" x="14" y="3" width="4" height="18"/><rect class="g" x="24" y="3" width="4" height="18"/>
+          <rect class="l" style="--c:var(--s)" x="4" y="11" width="4" height="10"/><rect class="l" style="--c:var(--p)" x="14" y="8" width="4" height="13"/><rect class="l" style="--c:var(--f)" x="24" y="13" width="4" height="8"/>
+          <rect class="b tube" x="5" y="18" width="2" height="2"/><rect class="b tube" x="15" y="17" width="2" height="2"/><rect class="b tube" x="25" y="19" width="2" height="1"/>
+          <rect class="wood" x="0" y="16" width="32" height="3"/><rect class="wood" x="1" y="19" width="2" height="10"/><rect class="wood" x="29" y="19" width="2" height="10"/><rect class="wood" x="0" y="27" width="32" height="2"/>
+        </svg>
+        <svg class="ware bunsen" viewBox="0 0 28 40" aria-hidden="true" focusable="false">
+          <rect class="st" x="12" y="0" width="2" height="2"/><rect class="st" x="15" y="1" width="2" height="2"/>
+          <path class="o" d="M10 3h8v10h3v1h2v2h1v2h1v7h-1v2h-1v2h-2v1h-3v1h-8v-1H7v-1H5v-2H4v-2H3v-7h1v-2h1v-2h2v-1h3z"/>
+          <path class="g" d="M12 3h4v11h3v1h2v2h1v2h1v5h-1v2h-1v1h-2v1h-3v1h-4v-1H9v-1H7v-1H6v-2H5v-5h1v-2h1v-2h2v-1h3z"/>
+          <path class="l" style="--c:var(--d)" d="M5 21h18v3h-1v2h-1v1h-2v1h-3v1h-4v-1H9v-1H7v-1H6v-2H5z"/>
+          <rect class="b" x="10" y="23" width="2" height="2"/><rect class="b" x="15" y="24" width="2" height="2"/>
+          <rect class="sh" x="7" y="17" width="1" height="3"/>
+          <rect class="fl" x="11" y="31" width="6" height="4"/><rect class="fl in" x="13" y="32" width="2" height="3"/>
+          <rect class="o" x="10" y="35" width="8" height="2"/><rect class="o" x="8" y="37" width="12" height="2"/>
+        </svg>
+      </div>
+      <div class="header-tools">
+        <a class="home-link" href="./">Home</a>
+        <div class="language-picker">
+          <button id="soundToggle" type="button" aria-pressed="true" aria-label="Sound">♪</button>
+          <button id="themeToggle" type="button" aria-pressed="false">Dark mode</button>
+          <select id="languageSelect" aria-label="Language">
+            <option value="en">English</option>
+            <option value="it">Italiano</option>
+          </select>
+        </div>
+      </div>
     </header>
-    <div class="language-picker">
-      <button id="themeToggle" type="button" aria-pressed="false">Dark mode</button>
-      <select id="languageSelect" aria-label="Language">
-        <option value="en">English</option>
-        <option value="it">Italiano</option>
-      </select>
+
+    <div class="side">
+      <section id="roomPanel" class="room-card" hidden aria-label="Multiplayer room">
+        <div class="room-heading">
+          <div>
+            <p class="eyebrow">Live multiplayer</p>
+            <h2>Room <span id="roomCode">...</span></h2>
+          </div>
+          <button id="leaveRoom" type="button">Leave room</button>
+        </div>
+        <div class="invitation">
+          <input id="inviteLink" readonly aria-label="Room invitation link">
+          <button id="copyInvite" type="button">Copy invite</button>
+        </div>
+        <ul id="playerList" aria-label="Player progress"></ul>
+        <div class="room-actions">
+          <button id="startRoom" type="button" hidden>Start game</button>
+        </div>
+        <p id="roomMessage" role="status" aria-atomic="true">Connecting to your room...</p>
+      </section>
+      <section id="timerPanel" class="timer-card" hidden aria-label="Game timer">
+        <div>
+          <p id="timerLabel" class="eyebrow">Time remaining</p>
+          <span id="gameTime" role="timer" aria-label="Time remaining">10:00</span>
+        </div>
+        <div class="clue-clock">
+          <span id="clueTime">Waiting for a clue</span>
+          <progress id="clueCountdown" value="0" max="5000" aria-label="Clue time remaining"></progress>
+        </div>
+      </section>
+      <div class="clue-layout">
+        <section class="clue-card" aria-label="Current clue">
+          <svg class="ware tube1 corner-l" viewBox="0 0 10 30" aria-hidden="true" focusable="false">
+            <rect class="o" x="2" y="1" width="6" height="25"/><rect class="o" x="3" y="26" width="4" height="2"/>
+            <rect class="g" x="3" y="2" width="4" height="24"/>
+            <rect class="l" style="--c:var(--accent-2)" x="3" y="14" width="4" height="12"/>
+            <rect class="b tube" x="4" y="22" width="2" height="2"/><rect class="b tube" x="4" y="24" width="1" height="1"/>
+            <rect class="o" x="1" y="1" width="8" height="1"/>
+          </svg>
+          <svg class="ware erlen corner-r" viewBox="0 0 32 40" aria-hidden="true" focusable="false">
+            <rect class="st" x="14" y="1" width="2" height="2"/><rect class="st" x="17" y="3" width="2" height="2"/>
+            <path class="o" d="M11 6h10v2h-1v8h1v2h1v2h1v2h1v2h1v2h1v2h1v6h-1v2H8v-2H7v-6h1v-2h1v-2h1v-2h1v-2h1v-2h1v-2h1V8h-1z"/>
+            <path class="g" d="M14 8h4v9h1v2h1v2h1v2h1v2h1v2h1v5h-1v1H10v-1H9v-5h1v-2h1v-2h1v-2h1v-2h1v-2h1z"/>
+            <path class="l" d="M11 25h11v2h1v5h-1v1H10v-1H9v-5h2z"/>
+            <rect class="b" x="13" y="28" width="2" height="2"/><rect class="b" x="17" y="29" width="2" height="2"/>
+            <rect class="sh" x="11" y="26" width="1" height="4"/>
+          </svg>
+          <p class="eyebrow" id="clueLabel">Find this element</p>
+          <p id="currentElement" aria-live="polite" aria-atomic="true"></p>
+          <p id="activeBlock">Preparing your board...</p>
+        </section>
+        <aside class="player-stats" aria-label="Your score and mistakes">
+          <div class="progress-label">
+            <label id="progressLabel" for="gameProgress">Score</label>
+            <span id="matchProgress" aria-live="polite" aria-atomic="true">0 points</span>
+          </div>
+          <p id="mistakeProgress" aria-live="polite" aria-atomic="true">0 mistakes</p>
+        </aside>
+      </div>
+      <p id="status" role="status" aria-atomic="true">Loading elements...</p>
+      <p id="answerReveal" class="answer-reveal" hidden></p>
+      <div class="controls">
+        <button id="resetGame" type="button" disabled>New game</button>
+        <button id="nextElement" type="button" disabled>Next element &rarr;</button>
+      </div>
+      <p id="instructions">All 118 elements can be drawn, in any order. Match the symbol anywhere on your board, or skip if you do not have it. Every correct match earns points.</p>
+      <p id="scoringHint" class="hint scoring-hint">Row bonuses: s +5, p +10, d +15, f +20. Each completed column: +10. Bonuses stack and count once per line.</p>
+      <p class="hint keyboard-hint">Play your way: click a symbol, or use <kbd>Tab</kbd> and <kbd>Enter</kbd>.</p>
     </div>
 
-    <section id="roomPanel" class="room-card" hidden aria-label="Multiplayer room">
-      <div class="room-heading">
-        <div>
-          <p class="eyebrow">Live multiplayer</p>
-          <h2>Room <span id="roomCode">...</span></h2>
-        </div>
-        <button id="leaveRoom" type="button">Leave room</button>
+    <section class="board-card" aria-labelledby="boardTitle">
+      <div class="board-heading">
+        <h2 id="boardTitle">Your bingo board</h2>
+        <span id="blockProgress">0 / 4 rows complete</span>
       </div>
-      <div class="invitation">
-        <input id="inviteLink" readonly aria-label="Room invitation link">
-        <button id="copyInvite" type="button">Copy invite</button>
+      <table id="bingoGrid" aria-label="Chemical Bingo board" aria-describedby="instructions"></table>
+      <div id="celebration" class="celebration" hidden aria-hidden="true">
+        <strong>Bingo!</strong>
+        <span id="celebrationMessage"></span>
       </div>
-      <ul id="playerList" aria-label="Player progress"></ul>
-      <div class="room-actions">
-        <button id="startRoom" type="button" hidden>Start game</button>
-      </div>
-      <p id="roomMessage" role="status" aria-atomic="true">Connecting to your room...</p>
-    </section>
-
-    <p id="instructions">All 118 elements can be drawn, in any order. Match the symbol anywhere on your board, or skip if you do not have it. Every correct match earns points.</p>
-
-    <section id="timerPanel" class="timer-card" hidden aria-label="Game timer">
-      <div>
-        <p id="timerLabel" class="eyebrow">Time remaining</p>
-        <span id="gameTime" role="timer" aria-label="Time remaining">10:00</span>
-      </div>
-      <div class="clue-clock">
-        <span id="clueTime">Waiting for a clue</span>
-        <progress id="clueCountdown" value="0" max="5000" aria-label="Clue time remaining"></progress>
-      </div>
+      <progress id="gameProgress" value="0" max="20"></progress>
     </section>
 
     <section id="resultsPanel" class="results-card" hidden aria-labelledby="resultsTitle">
@@ -1053,47 +167,16 @@
       </div>
       <p id="replayHint" class="hint"></p>
     </section>
-
-    <div class="clue-layout">
-      <section class="clue-card" aria-label="Current clue">
-        <p class="eyebrow" id="clueLabel">Find this element</p>
-        <p id="currentElement" aria-live="polite" aria-atomic="true"></p>
-        <p id="activeBlock">Preparing your board...</p>
-      </section>
-      <aside class="player-stats" aria-label="Your score and mistakes">
-        <div class="progress-label">
-          <label id="progressLabel" for="gameProgress">Score</label>
-          <span id="matchProgress" aria-live="polite" aria-atomic="true">0 points</span>
-        </div>
-        <p id="mistakeProgress" aria-live="polite" aria-atomic="true">0 mistakes</p>
-      </aside>
-    </div>
-    <p id="status" role="status" aria-atomic="true">Loading elements...</p>
-    <p id="answerReveal" class="answer-reveal" hidden></p>
-
-    <section class="board-card" aria-labelledby="boardTitle">
-      <div class="board-heading">
-        <h2 id="boardTitle">Your bingo board</h2>
-        <span id="blockProgress">0 / 4 rows complete</span>
-      </div>
-      <p id="scoringHint" class="hint scoring-hint">Row bonuses: s +5, p +10, d +15, f +20. Each completed column: +10. Bonuses stack and count once per line.</p>
-      <table id="bingoGrid" aria-label="Chemical Bingo board" aria-describedby="instructions"></table>
-      <div id="celebration" class="celebration" hidden aria-hidden="true">
-        <strong>Bingo!</strong>
-        <span id="celebrationMessage"></span>
-      </div>
-      <progress id="gameProgress" value="0" max="20"></progress>
-    </section>
-
-    <div class="controls">
-      <button id="resetGame" type="button" disabled>New game</button>
-      <button id="nextElement" type="button" disabled>Next element &rarr;</button>
-    </div>
-    <p class="hint keyboard-hint">Play your way: click a symbol, or use <kbd>Tab</kbd> and <kbd>Enter</kbd>.</p>
   </main>
   <p class="footer">Tombola Chimica inspired by Prof. Marco Lambruschi's work. All rights reserved ®</p>
+  <nav class="more-games" aria-label="More games"><span class="more-games-label">More games:</span>
+    <a href="https://lontanissimo.pages.dev/" title="Lontanissimo, il quiz quotidiano sulle regioni d'Italia">◆ Lontanissimo</a> ·
+    <a href="https://altissimo-gioco.pages.dev/" title="Altissimo, la scalata quotidiana">▲ Altissimo</a> ·
+    <a href="https://taccuino-giochi-9nd.pages.dev/">Taccuino</a>
+  </nav>
   <script src="i18n.js" defer></script>
   <script src="game.js" type="module"></script>
   <script src="multiplayer.js" defer></script>
+  <script src="effects.js" defer></script>
 </body>
 </html>

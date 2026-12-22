@@ -5,132 +5,27 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Learn the elements with Chemical Bingo. Play solo or invite friends to a live multiplayer room.">
   <title>Chemical Bingo - Play your way</title>
-  <style>
-    :root {
-      color-scheme: light;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      color: #203b36;
-      background: #f5f7f3;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      padding: 48px 20px;
-      background: radial-gradient(ellipse at top left, #e3eee4, transparent 65%);
-    }
-    main { width: min(100%, 760px); margin: auto; }
-    .brand { display: flex; align-items: center; gap: 14px; }
-    .language-picker { margin-top: 20px; text-align: right; }
-    #languageSelect { padding: 8px; border: 1px solid #cbd9cf; border-radius: 8px; background: white; color: #203b36; font: inherit; }
-    .brand-mark {
-      display: grid;
-      place-items: center;
-      width: 52px;
-      height: 56px;
-      border: 2px solid #296b59;
-      border-radius: 12px;
-      color: #296b59;
-      font-size: 25px;
-      font-weight: 750;
-      transform: rotate(-6deg);
-    }
-    h1, h2, h3, p { margin: 0; }
-    h1 { font-size: 28px; letter-spacing: -1px; }
-    .subtitle, .hint { color: #586b65; font-size: 14px; line-height: 1.6; }
-    .intro { margin: 60px 0 30px; max-width: 560px; }
-    .eyebrow { color: #38604e; font-size: 11px; font-weight: 700; letter-spacing: 1.3px; text-transform: uppercase; }
-    h2 { margin: 12px 0; font-size: clamp(32px, 7vw, 44px); letter-spacing: -1.4px; line-height: 1.15; }
-    .intro > .hint { font-size: 16px; }
-    .modes { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-    .mode {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      padding: 28px;
-      border: 1px solid #dce5dd;
-      border-radius: 20px;
-      background: white;
-      color: inherit;
-      text-align: left;
-      text-decoration: none;
-      box-shadow: 0 12px 36px #203b3608;
-      transition: border-color 150ms, transform 150ms;
-    }
-    .mode:hover { border-color: #88af93; transform: translateY(-3px); }
-    .mode[aria-expanded="true"] { border-color: #296b59; background: #edf5e9; }
-    .mode-icon {
-      display: grid;
-      place-items: center;
-      width: 44px;
-      height: 44px;
-      margin-bottom: 24px;
-      border-radius: 12px;
-      background: #eaf3e9;
-      color: #296b59;
-      font-size: 22px;
-      font-weight: 700;
-    }
-    h3, .mode-title { margin-bottom: 10px; font-size: 21px; font-weight: 700; letter-spacing: -0.4px; }
-    .mode .hint { flex: 1; }
-    .mode-action { margin-top: 24px; font-size: 14px; font-weight: 650; color: #296b59; }
-    button, input { font: inherit; }
-    button { cursor: pointer; touch-action: manipulation; }
-    button:disabled { cursor: default; opacity: 0.55; }
-    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #246bba; outline-offset: 3px; }
-    .room-form {
-      margin-top: 24px;
-      padding: 28px;
-      border: 1px solid #dce5dd;
-      border-radius: 20px;
-      background: white;
-    }
-    .room-form h3 { font-size: 19px; }
-    .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 24px 0; }
-    label { display: block; margin-bottom: 8px; font-size: 14px; font-weight: 650; }
-    input {
-      width: 100%;
-      min-height: 46px;
-      padding: 12px;
-      border: 1px solid #cbd9cf;
-      border-radius: 10px;
-      background: #f9fbf7;
-      color: #203b36;
-    }
-    #roomCode { text-transform: uppercase; letter-spacing: 3px; }
-    .field-hint { display: block; margin-top: 6px; font-size: 12px; color: #586b65; }
-    .actions { display: flex; gap: 12px; }
-    .actions button {
-      min-height: 46px;
-      padding: 12px 20px;
-      border: 1px solid #cbd9cf;
-      border-radius: 10px;
-      background: white;
-      color: #365b4c;
-      font-size: 14px;
-      font-weight: 650;
-    }
-    .actions #createRoom { background: #296b59; border-color: #296b59; color: white; }
-    #roomStatus { margin-top: 18px; font-size: 14px; line-height: 1.5; color: #586b65; }
-    #roomStatus.error { color: #a52b24; }
-    .footer { margin-top: 40px; text-align: center; color: #64756d; font-size: 12px; line-height: 1.7; }
-    @media (max-width: 520px) {
-      body { padding: 24px 16px; }
-      .intro { margin-top: 40px; }
-      .modes, .fields { grid-template-columns: 1fr; }
-      .mode, .room-form { padding: 24px; }
-      .mode-icon { margin-bottom: 16px; }
-      .actions button { flex: 1; padding: 12px 8px; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .mode { transition: none; }
-      .mode:hover { transform: none; }
-    }
-  </style>
-  <link rel="stylesheet" href="theme.css">
+  <link rel="canonical" href="https://chemical-bingo.paolo-aliprandi.workers.dev/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Chemical Bingo - Play your way">
+  <meta property="og:description" content="Learn the elements with Chemical Bingo. Play solo or invite friends to a live multiplayer room.">
+  <meta property="og:url" content="https://chemical-bingo.paolo-aliprandi.workers.dev/">
+  <meta property="og:image" content="https://chemical-bingo.paolo-aliprandi.workers.dev/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="pixel.css">
   <script src="theme.js"></script>
 </head>
-<body>
+<body class="home-page">
+  <div class="lab" aria-hidden="true">
+    <i style="--x:6%;--s:8px;--t:16s;--delay:-3s;--c:var(--s)"></i>
+    <i style="--x:18%;--s:12px;--t:21s;--delay:-11s;--c:var(--accent-2)"></i>
+    <i style="--x:33%;--s:6px;--t:13s;--delay:-7s;--c:var(--good)"></i>
+    <i style="--x:52%;--s:10px;--t:19s;--delay:-15s;--c:var(--d)"></i>
+    <i style="--x:68%;--s:8px;--t:15s;--delay:-2s;--c:var(--f)"></i>
+    <i style="--x:81%;--s:14px;--t:24s;--delay:-9s;--c:var(--accent)"></i>
+    <i style="--x:93%;--s:6px;--t:12s;--delay:-5s;--c:var(--p)"></i>
+  </div>
   <main>
     <header class="brand">
       <span class="brand-mark" aria-hidden="true">Cb</span>
@@ -149,6 +44,34 @@
     <section class="intro">
       <p class="eyebrow">Learn &amp; play</p>
       <h2>One board.<br>A world of elements.</h2>
+      <div class="bench intro-bench" aria-hidden="true">
+        <svg class="ware erlen" viewBox="0 0 32 40" aria-hidden="true" focusable="false">
+          <rect class="st" x="14" y="1" width="2" height="2"/><rect class="st" x="17" y="3" width="2" height="2"/>
+          <path class="o" d="M11 6h10v2h-1v8h1v2h1v2h1v2h1v2h1v2h1v2h1v6h-1v2H8v-2H7v-6h1v-2h1v-2h1v-2h1v-2h1v-2h1v-2h1V8h-1z"/>
+          <path class="g" d="M14 8h4v9h1v2h1v2h1v2h1v2h1v2h1v5h-1v1H10v-1H9v-5h1v-2h1v-2h1v-2h1v-2h1v-2h1z"/>
+          <path class="l" d="M11 25h11v2h1v5h-1v1H10v-1H9v-5h2z"/>
+          <rect class="b" x="13" y="28" width="2" height="2"/><rect class="b" x="17" y="29" width="2" height="2"/>
+          <rect class="sh" x="11" y="26" width="1" height="4"/>
+        </svg>
+        <svg class="ware beaker" viewBox="0 0 24 30" aria-hidden="true" focusable="false">
+          <rect class="st" x="8" y="2" width="2" height="2"/><rect class="st" x="13" y="0" width="2" height="2"/><rect class="st" x="11" y="3" width="2" height="2"/>
+          <rect class="g" x="5" y="9" width="14" height="18"/>
+          <rect class="l" x="5" y="16" width="14" height="11"/><rect class="l wave" x="5" y="15" width="5" height="1"/><rect class="l wave" x="12" y="15" width="4" height="1"/>
+          <rect class="b" x="8" y="24" width="2" height="2"/><rect class="b" x="13" y="25" width="2" height="2"/>
+          <rect class="m" x="14" y="12" width="3" height="1"/><rect class="m" x="14" y="16" width="3" height="1"/><rect class="m" x="14" y="20" width="3" height="1"/>
+          <rect class="o" x="2" y="7" width="20" height="2"/><rect class="o" x="1" y="6" width="3" height="2"/>
+          <rect class="o" x="3" y="9" width="2" height="19"/><rect class="o" x="19" y="9" width="2" height="19"/><rect class="o" x="3" y="27" width="18" height="2"/>
+          <rect class="sh" x="6" y="11" width="1" height="5"/>
+        </svg>
+        <svg class="ware rack" viewBox="0 0 32 30" aria-hidden="true" focusable="false">
+          <rect class="o" x="3" y="2" width="6" height="20"/><rect class="o" x="13" y="2" width="6" height="20"/><rect class="o" x="23" y="2" width="6" height="20"/>
+          <rect class="o" x="4" y="22" width="4" height="1"/><rect class="o" x="14" y="22" width="4" height="1"/><rect class="o" x="24" y="22" width="4" height="1"/>
+          <rect class="g" x="4" y="3" width="4" height="18"/><rect class="g" x="14" y="3" width="4" height="18"/><rect class="g" x="24" y="3" width="4" height="18"/>
+          <rect class="l" style="--c:var(--s)" x="4" y="11" width="4" height="10"/><rect class="l" style="--c:var(--p)" x="14" y="8" width="4" height="13"/><rect class="l" style="--c:var(--f)" x="24" y="13" width="4" height="8"/>
+          <rect class="b tube" x="5" y="18" width="2" height="2"/><rect class="b tube" x="15" y="17" width="2" height="2"/><rect class="b tube" x="25" y="19" width="2" height="1"/>
+          <rect class="wood" x="0" y="16" width="32" height="3"/><rect class="wood" x="1" y="19" width="2" height="10"/><rect class="wood" x="29" y="19" width="2" height="10"/><rect class="wood" x="0" y="27" width="32" height="2"/>
+        </svg>
+      </div>
       <p class="hint">Draw from all 118 elements, match names to symbols, and celebrate every completed row. Play at your own pace or bring your friends.</p>
     </section>
     <div class="modes">
@@ -187,7 +110,13 @@
     </form>
     <p class="footer">No account needed to play. Just pick a name and enjoy the chemistry.</p>
   </main>
+  <nav class="more-games" aria-label="More games"><span class="more-games-label">More games:</span>
+    <a href="https://lontanissimo.pages.dev/" title="Lontanissimo, il quiz quotidiano sulle regioni d'Italia">◆ Lontanissimo</a> ·
+    <a href="https://altissimo-gioco.pages.dev/" title="Altissimo, la scalata quotidiana">▲ Altissimo</a> ·
+    <a href="https://taccuino-giochi-9nd.pages.dev/">Taccuino</a>
+  </nav>
   <script src="i18n.js" defer></script>
   <script src="home.js" defer></script>
+  <script src="effects.js" defer></script>
 </body>
 </html>

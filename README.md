@@ -10,6 +10,10 @@ Switching language does not reset your board, score, mistakes, or room. Players 
 
 Use **Dark mode** on either page to switch themes without interrupting play. The theme follows your system setting until you choose one, then remembers your preference across pages. Completed-row colors and red error indicators remain distinct in both themes.
 
+The pixel-art look (night lab / day lab) lives in `public/pixel.css` and matches the sister games [Lontanissimo](https://lontanissimo.pages.dev/) and [Altissimo](https://altissimo-gioco.pages.dev/). It uses the self-hosted fonts Departure Mono and Pixelify Sans (SIL Open Font License, see `public/fonts/`). Element symbols and room codes use Departure Mono so that C/O and Z/2 stay unambiguous. Animations respect `prefers-reduced-motion`.
+
+Every action has a short synthesised chiptune cue; use **♪** in the game header to mute it (remembered across visits). Correct answers sprinkle pixels in the element's block color, and famous elements have their own effect: glittering gold and silver, floating hydrogen and helium, flickering neon, green chlorine gas, radioactive uranium, flame-test fireworks, mercury droplets, and iron or magnesium sparks. `public/effects.js` drives sounds and particles by observing the page, so it never changes game rules.
+
 Match chemical element names to their symbols, earn points, and celebrate each Bingo. In multiplayer, aim for the highest score; you do not need a complete cartella to win. The home page lets you choose **Single player** or **Multiplayer**.
 
 ## Playing

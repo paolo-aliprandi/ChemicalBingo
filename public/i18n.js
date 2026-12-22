@@ -54,6 +54,7 @@
     '#createRoom': 'Crea stanza',
     '#joinRoom': 'Entra con il codice',
     '#roomStatus': 'Ognuno ha la propria cartella. L\'organizzatore avvia la partita quando tutti sono pronti.',
+    '.more-games-label': 'Altri giochi:',
     'main > .footer': 'Non serve un account. Scegli un nome e divertiti con la chimica.',
     '.home-link': 'Pagina iniziale',
     '.room-heading .eyebrow': 'Multigiocatore in diretta',
@@ -161,6 +162,8 @@
       ['.clue-card', 'aria-label', 'Indizio attuale'],
       ['.player-stats', 'aria-label', 'Il tuo punteggio ed errori'],
       ['#bingoGrid', 'aria-label', 'Cartella della Tombola Chimica'],
+      ['.more-games', 'aria-label', 'Altri giochi'],
+      ['#soundToggle', 'aria-label', 'Suono'],
       ['meta[name="description"]', 'content', 'Impara gli elementi con Chemical Bingo. Gioca da solo o invita gli amici in una stanza multigiocatore.'],
     ];
     for (const [selector, attribute, text] of attributes) {

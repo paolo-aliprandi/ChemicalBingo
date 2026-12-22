@@ -45,6 +45,7 @@
       'Score the most points in 10 minutes! All 118 elements, no orbital rounds. You do not need a complete cartella to win. Completing it wins immediately; otherwise the highest score wins at time-up. Skipped elements can return only if someone still needs them.',
       'Raccogli pi\u00f9 punti in 10 minuti! Tutti i 118 elementi, nessun turno per orbitale. Non serve completare la cartella per vincere. Completarla fa vincere subito; altrimenti vince il punteggio pi\u00f9 alto allo scadere. Gli elementi passati tornano solo se servono ancora a qualcuno.');
     if (!state) return;
+    document.body.dataset.phase = state.phase;
     const host = state.selfId === state.hostId;
     start.hidden = state.phase !== 'lobby' || !host;
     start.disabled = pending || !connected;
