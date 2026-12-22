@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "wrangler dev --ip 127.0.0.1 --port 8080",
-    "deploy": "wrangler deploy && node scripts/indexnow.js https://chemical-bingo.paolo-aliprandi.workers.dev/"
+    "deploy": "wrangler deploy && cd pages && wrangler pages deploy --branch main && cd .. && node scripts/indexnow.js https://chemical-bingo.pages.dev/"
   },
   "engines": {
     "node": ">=22"

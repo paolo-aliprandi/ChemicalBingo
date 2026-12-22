@@ -96,6 +96,7 @@ function sessionFrom(request) {
   return request.headers.get('Cookie')?.match(/(?:^|;\s*)cb_session=([a-f0-9]{64})(?:;|$)/)?.[1];
 }
 
+const PUBLIC_SITE = 'https://chemical-bingo.pages.dev';
 const GOOGLE_VERIFICATION = '/googlece9dac65fef73aae.html';
 
 export default {
@@ -106,7 +107,11 @@ export default {
       if (url.pathname === GOOGLE_VERIFICATION) {
         return env.ASSETS.fetch(new Request(new URL(GOOGLE_VERIFICATION.slice(0, -5), url), request));
       }
-      if (!url.pathname.startsWith('/api/')) return env.ASSETS.fetch(request);
+      if (!url.pathname.startsWith('/api/')) {
+        // The game lives at chemical-bingo.pages.dev; the workers.dev address only forwards visitors there.
+        if (url.hostname.endsWith('.workers.dev')) return Response.redirect(`${PUBLIC_SITE}${url.pathname}${url.search}`, 301);
+        return env.ASSETS.fetch(request);
+      }
       if (url.protocol !== 'https:' && !['localhost', '127.0.0.1', '[::1]'].includes(url.hostname)) {
         throw new RequestError(400, 'Multiplayer requires HTTPS. Open the secure game URL.');
       }

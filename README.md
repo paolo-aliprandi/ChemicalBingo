@@ -1,6 +1,6 @@
 # Chemical Bingo
 
-**Play live:** <https://chemical-bingo.paolo-aliprandi.workers.dev/>
+**Play live:** <https://chemical-bingo.pages.dev/>
 
 ## Languages
 
@@ -83,7 +83,7 @@ npx wrangler whoami
 npm run deploy
 ```
 
-Confirm the personal account before deploying. The deployment command publishes both the site and multiplayer backend and prints the live `workers.dev` URL. No custom domain or paid plan is required.
+Confirm the personal account before deploying. The deployment command publishes the multiplayer Worker, then the Cloudflare Pages site at `chemical-bingo.pages.dev` (configured in `pages/wrangler.jsonc`), whose `/api/*` routes reach the Worker through a service binding. The old `workers.dev` address redirects to the Pages site. No custom domain or paid plan is required.
 
 ### Automatic deployments from GitHub
 

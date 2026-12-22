@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /api/
 
-Sitemap: https://chemical-bingo.paolo-aliprandi.workers.dev/sitemap.xml
+Sitemap: https://chemical-bingo.pages.dev/sitemap.xml
